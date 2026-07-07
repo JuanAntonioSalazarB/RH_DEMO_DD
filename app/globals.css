@@ -1,0 +1,418 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1E3A8A;
+  --color-primary-foreground: #ffffff;
+  --color-brand-bg: #EBF1ED;
+  --color-brand-fg: #111C15;
+  --color-brand-border: #C2D1C9;
+  --color-brand-muted: #f0f4f2;
+  --color-brand-muted-foreground: #4B5E53;
+
+  /* Custom animations for modals and screen transitions */
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-scale-in: scale-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-toast-slide: toast-slide 4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes scale-in {
+    from {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes toast-slide {
+    0% {
+      transform: translateY(-20px) translateX(20px);
+      opacity: 0;
+    }
+    6% {
+      transform: translateY(0) translateX(0);
+      opacity: 1;
+    }
+    94% {
+      transform: translateY(0) translateX(0);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-20px) translateX(20px);
+      opacity: 0;
+    }
+  }
+}
+
+html,
+body {
+  background-color: #1E3A8A;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========== CUSTOM STYLES MIGRATED FROM 1.html ========== */
+.dashboard-container-custom {
+  width: 100%;
+  height: 100vh;
+  background: #1E3A8A;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.sidebar-custom {
+  width: 72px;
+  background: #1E3A8A;
+  padding: 12px 14px 28px 14px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #e0f0e8;
+  height: 100%;
+  flex-shrink: 0;
+  transition: width 0.18s cubic-bezier(0.16, 1, 0.3, 1), padding 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  z-index: 10;
+}
+
+@media (min-width: 1024px) {
+  .dashboard-container-custom {
+    flex-direction: row;
+  }
+  .sidebar-custom {
+    display: flex !important;
+  }
+}
+
+.welcome-logo-custom {
+  max-height: 48px;
+  width: auto;
+  object-fit: contain;
+  margin-top: 24px !important;
+}
+
+@media (min-width: 768px) {
+  .welcome-logo-custom {
+    max-height: 42px;
+    margin-top: 0px !important;
+  }
+}
+
+.sidebar-custom:hover {
+  width: 280px;
+  padding: 12px 20px 28px 20px;
+}
+
+.sidebar-custom:hover .sidebar-logo {
+  opacity: 1;
+  transform: scale(1);
+  max-height: 40px;
+  pointer-events: auto;
+}
+
+.sidebar-custom:not(:hover) .sidebar-logo {
+  opacity: 0;
+  transform: scale(0.7);
+  pointer-events: none;
+  max-height: 0;
+  overflow: hidden;
+}
+
+.sidebar-logo,
+.sidebar-mini-logo {
+  filter: brightness(0) invert(1);
+}
+
+.sidebar-custom:hover .sidebar-mini-logo {
+  display: none !important;
+}
+
+.sidebar-custom:not(:hover) .sidebar-mini-logo {
+  display: block !important;
+  font-size: 22px;
+  color: white;
+  text-align: center;
+  width: 100%;
+}
+
+.sidebar-custom:not(:hover) .nav-item-custom {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.sidebar-custom:not(:hover) .nav-item-custom span,
+.sidebar-custom:not(:hover) .submenu-arrow {
+  opacity: 0;
+  visibility: hidden;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  display: none;
+}
+
+.sidebar-custom:not(:hover) .submenu-custom {
+  display: none !important;
+}
+
+.nav-item-custom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 13px;
+  color: #c8d4f0;
+  transition: 0.2s;
+  cursor: pointer;
+  position: relative;
+}
+
+.nav-item-custom:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+}
+
+.nav-item-custom.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  font-weight: 600;
+}
+
+.nav-item-custom.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 4px;
+  background: #8ba6fa;
+  border-radius: 0 8px 8px 0;
+}
+
+.submenu-custom {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 30px;
+  margin-bottom: 4px;
+  animation: slideFadeIn 0.2s ease-out;
+}
+
+@keyframes slideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.submenu-item-custom {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #c8d4f0;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.submenu-item-custom:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+}
+
+.submenu-item-custom.active {
+  color: white;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.main-content-custom {
+  flex: 1;
+  background: white;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  height: calc(100vh - 56px); /* Height minus header height on mobile */
+  border-radius: 16px 16px 0 0; /* Minimal rounding towards the top on mobile */
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.03);
+  position: relative;
+  z-index: 2;
+  margin-left: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+@media (min-width: 1024px) {
+  .main-content-custom {
+    padding: 28px 40px;
+    height: 100%;
+    border-radius: 30px 0 0 30px;
+  }
+}
+
+.main-content-custom::-webkit-scrollbar {
+  display: none;
+}
+
+.circle-custom {
+  width: 68px;
+  height: 68px;
+  border-radius: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  color: #0b1e26;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.circle-custom::after {
+  content: '';
+  width: 52px;
+  height: 52px;
+  background: #f9fbfd;
+  border-radius: 60px;
+  position: absolute;
+}
+
+.circle-custom span {
+  z-index: 1;
+  background: white;
+  padding: 2px 6px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+/* Modals from 1.html */
+.modal-overlay-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px); /* Optimized for speed and premium looks */
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease-out;
+  will-change: opacity;
+}
+
+.modal-overlay-custom.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-card-custom {
+  background: white;
+  border-radius: 24px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: scale(0.96) translateY(8px);
+  opacity: 0;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease-out;
+  will-change: transform, opacity;
+}
+
+.modal-overlay-custom.active .modal-card-custom {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.bar-column-custom:hover .bar-tooltip-custom {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.bar-tooltip-custom {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 11px;
+  width: 160px;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+  z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+  pointer-events: none;
+  text-align: left;
+}
+
+.bar-tooltip-custom::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: #0f172a transparent transparent transparent;
+}
+
+/* Ocultar barras de desplazamiento en barra lateral, submenús y clases generales */
+.sidebar-custom nav,
+.sidebar-custom,
+.no-scrollbar,
+.submenu-custom {
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE and Edge */
+}
+.sidebar-custom nav::-webkit-scrollbar,
+.sidebar-custom::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar,
+.submenu-custom::-webkit-scrollbar {
+  display: none !important; /* Chrome, Safari, Opera */
+}
+
+/* Optimización de Renderizado (content-visibility) para elementos pesados fuera de pantalla */
+.executive-panel,
+.distribution-panel,
+.activity-panel-new,
+.deadlines-panel-new,
+table {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 250px;
+}
+
+
+
